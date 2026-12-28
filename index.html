@@ -1,1 +1,491 @@
-<iframe src="https://sisaydiribal.github.io/ECON-2030_PRACTICE-QUESTIONS_MARKET-DEMAND-AND-SUPPLY-/" width="100%" height="780" style="border: 1px solid #cbd5e1; border-radius: 12px;" allow="autoplay"></iframe>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECON 2030: Market Supply & Demand Practice (100 Questions)</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --error: #b91c1c;
+      --error-bg: #fee2e2;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; padding: 16px; background: var(--bg); color: var(--text); }
+    .container { max-width: 900px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff; padding: 20px 24px; border-radius: 14px; margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(30,58,138,0.18);
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.45rem; }
+    header p { margin: 0; font-size: 0.92rem; opacity: 0.92; }
+    .controls-bar {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+      background: var(--card); border: 1px solid var(--border); padding: 12px 16px;
+      border-radius: 12px; margin-bottom: 16px;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tab-btn {
+      border: 1px solid var(--border); background: #f1f5f9; color: var(--text);
+      padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 600;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .audio-controls { display: flex; align-items: center; gap: 10px; font-size: 0.88rem; }
+    .status-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.9rem; color: var(--muted); margin-bottom: 10px;
+    }
+    .progress-track { width: 100%; height: 8px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin-bottom: 16px; }
+    .progress-fill { height: 100%; background: var(--primary-light); width: 1%; transition: width 0.3s ease; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 24px; box-shadow: 0 2px 8px rgba(15,23,42,0.05);
+    }
+    .meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .badge {
+      background: #dbeafe; color: #1e40af; padding: 4px 10px; border-radius: 99px;
+      font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
+    }
+    .topic-tag { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+    .question-box {
+      padding: 18px; border: 2px dashed #93c5fd; border-radius: 12px; background: #eff6ff;
+      cursor: pointer; transition: all 0.2s ease; margin-bottom: 16px;
+    }
+    .question-box:hover { background: #dbeafe; border-color: #2563eb; }
+    .question-text { font-size: 1.15rem; font-weight: 650; line-height: 1.5; margin: 0 0 8px; }
+    .hover-hint { font-size: 0.82rem; color: #1d4ed8; display: flex; align-items: center; gap: 6px; font-weight: 600; }
+    .options-container { display: none; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+    .options-container.visible { display: flex; }
+    .option-btn {
+      text-align: left; padding: 12px 16px; border: 1.5px solid var(--border); border-radius: 10px;
+      background: #fff; color: var(--text); font-size: 0.98rem; cursor: pointer; transition: 0.15s;
+    }
+    .option-btn:hover:not(:disabled) { border-color: var(--primary-light); background: #f8fafc; }
+    .option-btn.selected { border-color: var(--primary); background: #dbeafe; }
+    .option-btn.correct { border-color: var(--success); background: var(--success-bg); color: var(--success); font-weight: 600; }
+    .option-btn.wrong { border-color: var(--error); background: var(--error-bg); color: var(--error); }
+    .option-btn:disabled { cursor: default; opacity: 0.9; }
+    .fib-input {
+      width: 100%; padding: 12px 14px; font-size: 1rem; border: 1.5px solid var(--border);
+      border-radius: 10px; margin-bottom: 10px;
+    }
+    .feedback {
+      display: none; padding: 14px 16px; border-radius: 10px; margin-bottom: 16px; font-size: 0.96rem; line-height: 1.5;
+    }
+    .feedback.visible { display: block; }
+    .feedback.success { background: var(--success-bg); color: #14532d; border: 1px solid #86efac; }
+    .feedback.error { background: var(--error-bg); color: #7f1d1d; border: 1px solid #fca5a5; }
+    .feedback.retry { background: var(--warn-bg); color: #78350f; border: 1px solid #fcd34d; }
+    .actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center; }
+    .btn {
+      border: none; padding: 10px 16px; border-radius: 8px; font-weight: 600; cursor: pointer;
+      font-size: 0.92rem; transition: 0.15s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: #1e40af; }
+    .btn-secondary { background: #e2e8f0; color: var(--text); }
+    .btn-secondary:hover { background: #cbd5e1; }
+    .btn-audio { background: #0f766e; color: #fff; }
+    .btn-audio:hover { background: #0d9488; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .jump-select { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>ECON 2030: Market Supply &amp; Demand Practice Bank</h1>
+      <p>Hover over any question box to read it aloud and reveal the answer choices. You get 2 attempts per question, with audio explanations!</p>
+    </header>
+
+    <div class="controls-bar">
+      <div class="tabs" id="categoryTabs">
+        <button class="tab-btn active" data-cat="All">All (100)</button>
+        <button class="tab-btn" data-cat="MC">Multiple Choice (70)</button>
+        <button class="tab-btn" data-cat="TF">True/False (10)</button>
+        <button class="tab-btn" data-cat="FIB">Fill-in-Blank (10)</button>
+        <button class="tab-btn" data-cat="ADV">Advanced (10)</button>
+      </div>
+      <div class="audio-controls">
+        <label><input type="checkbox" id="audioToggle" checked /> Audio On</label>
+        <button class="btn btn-secondary" id="stopAudioBtn" style="padding:5px 10px;font-size:0.8rem;">Stop Audio</button>
+      </div>
+    </div>
+
+    <div class="status-bar">
+      <span id="counterText">Question 1 of 100</span>
+      <span id="scoreText">Score: 0 / 0 answered</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+    <div class="card">
+      <div class="meta">
+        <span class="badge" id="qTypeBadge">Multiple Choice</span>
+        <span class="topic-tag" id="qTopic">Demand &amp; Definitions</span>
+      </div>
+
+      <div class="question-box" id="questionBox" title="Hover or click to hear question and reveal choices">
+        <p class="question-text" id="questionText"></p>
+        <div class="hover-hint" id="hoverHint">Hover your cursor here (or click) to read aloud &amp; show choices</div>
+      </div>
+
+      <div class="options-container" id="optionsContainer"></div>
+
+      <div class="feedback" id="feedbackBox"></div>
+
+      <div class="actions">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-audio" id="readAgainBtn">🔊 Read Question &amp; Choices</button>
+          <button class="btn btn-secondary" id="submitFibBtn" style="display:none;">Submit Answer</button>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <select id="jumpSelect" class="jump-select"></select>
+          <button class="btn btn-secondary" id="prevBtn">← Prev</button>
+          <button class="btn btn-primary" id="nextBtn">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      // === MULTIPLE CHOICE (1-70) ===
+      { id:1, cat:"MC", topic:"Demand & Definitions", q:"In economics, 'demand' is best defined as:", o:["The amount of a good consumers want regardless of price.","The willingness and ability of consumers to buy a good at various prices over a specific period.","The total quantity of a good sold in a market during a year.","The price consumers are willing to pay for one unit of a good."], a:1, e:"Demand requires both willingness AND ability to pay across a range of prices, holding other factors constant (ceteris paribus)." },
+      { id:2, cat:"MC", topic:"Demand & Definitions", q:"According to the Law of Demand, holding all other factors constant (ceteris paribus), when the price of a good rises:", o:["Quantity demanded increases.","Demand shifts to the right.","Quantity demanded decreases.","Demand shifts to the left."], a:2, e:"There is an inverse relationship between price and quantity demanded: as price increases, quantity demanded falls." },
+      { id:3, cat:"MC", topic:"Quantity Demanded vs Demand", q:"Which of the following causes a movement along a stationary demand curve?", o:["A change in consumer income.","A change in the price of the good itself.","A change in consumer tastes and preferences.","A change in the price of a substitute good."], a:1, e:"Only a change in the good's own price causes a movement along the existing demand curve (a change in quantity demanded)." },
+      { id:4, cat:"MC", topic:"Quantity Demanded vs Demand", q:"A 'change in quantity demanded' is graphically represented as:", o:["A shift of the entire demand curve to the right.","A shift of the entire demand curve to the left.","A movement from one point to another along the same demand curve.","A change in the slope of the supply curve."], a:2, e:"Change in quantity demanded refers strictly to moving along a fixed demand curve when the product's own price changes." },
+      { id:5, cat:"MC", topic:"Quantity Demanded vs Demand", q:"When economists say 'demand has increased,' they mean:", o:["Price fell and people bought more.","At every possible price, consumers are willing and able to buy more.","The supply curve shifted to the right.","Consumers moved down along the same demand curve."], a:1, e:"An increase in demand shifts the entire demand curve to the right, meaning higher quantity demanded at every given price." },
+      { id:6, cat:"MC", topic:"Non-Price Determinants of Demand", q:"If coffee is a normal good and consumer incomes increase, what happens to the demand for coffee?", o:["Demand decreases (shifts left).","Quantity demanded increases along the same curve.","Demand increases (shifts right).","Supply increases (shifts right)."], a:2, e:"For a normal good, higher income increases demand, shifting the entire demand curve to the right." },
+      { id:7, cat:"MC", topic:"Non-Price Determinants of Demand", q:"Ramen noodles are often considered an inferior good. If average incomes rise significantly, the demand for ramen noodles will:", o:["Shift to the right.","Shift to the left.","Move downward along the demand curve.","Stay completely unchanged."], a:1, e:"For inferior goods, demand moves inversely with income. Higher income leads consumers to buy less of the inferior good, shifting demand left." },
+      { id:8, cat:"MC", topic:"Non-Price Determinants of Demand", q:"Beef and chicken are substitute goods. If the price of beef rises sharply, what happens in the market for chicken?", o:["The demand for chicken shifts to the right.","The demand for chicken shifts to the left.","The quantity demanded of chicken falls.","The supply of chicken shifts to the right."], a:0, e:"When the price of a substitute (beef) rises, consumers switch to the relatively cheaper alternative (chicken), shifting chicken's demand curve right." },
+      { id:9, cat:"MC", topic:"Non-Price Determinants of Demand", q:"Printers and ink cartridges are complementary goods. If the price of printers drops significantly, the demand for ink cartridges will:", o:["Decrease (shift left).","Increase (shift right).","Move upward along the same curve.","Remain unchanged."], a:1, e:"Lower printer prices increase printer purchases, which increases the demand for its complement, ink cartridges, shifting demand right." },
+      { id:10, cat:"MC", topic:"Non-Price Determinants of Demand", q:"If consumers expect the price of smartphones to fall by 30% next month, what is most likely to happen to the current demand for smartphones?", o:["Current demand shifts right.","Current demand shifts left.","Current supply shifts right.","Quantity demanded rises today."], a:1, e:"Expecting lower future prices gives buyers an incentive to wait, decreasing current demand (shift left)." },
+      { id:11, cat:"MC", topic:"Non-Price Determinants of Demand", q:"An increase in the number of buyers in a local housing market will cause:", o:["A movement along the housing demand curve.","A leftward shift in housing demand.","A rightward shift in housing demand.","A leftward shift in housing supply."], a:2, e:"More buyers in the market increases total market demand at every price, shifting the demand curve to the right." },
+      { id:12, cat:"MC", topic:"Non-Price Determinants of Demand", q:"A widely publicized medical study finds that eating blueberries improves memory. What happens in the blueberry market?", o:["Demand shifts to the left.","Demand shifts to the right.","Quantity demanded decreases.","Supply shifts to the left."], a:1, e:"Favorable changes in consumer tastes and preferences increase demand, shifting the demand curve rightward." },
+      { id:13, cat:"MC", topic:"Demand & Definitions", q:"The term 'ceteris paribus' means:", o:["Let the buyer beware.","All other relevant factors are held constant.","Markets always clear automatically.","Price equals marginal cost."], a:1, e:"Economists use 'ceteris paribus' to isolate the effect of one variable (like price) while assuming all other factors do not change." },
+      { id:14, cat:"MC", topic:"Demand & Definitions", q:"A table showing the quantity of a good consumers are willing and able to buy at each possible price is called a:", o:["Demand curve.","Demand schedule.","Supply schedule.","Market equilibrium table."], a:1, e:"A demand schedule is the numerical table version of a demand curve." },
+      { id:15, cat:"MC", topic:"Demand & Definitions", q:"Why does a typical demand curve slope downward from left to right?", o:["Higher prices encourage producers to make more.","The law of demand: lower prices lead to higher quantity demanded.","Higher prices increase consumer incomes.","Supply always exceeds demand at low prices."], a:1, e:"The downward slope visually reflects the inverse relationship between price and quantity demanded." },
+      { id:16, cat:"MC", topic:"Supply & Definitions", q:"According to the Law of Supply, ceteris paribus, when the price of a good decreases:", o:["Quantity supplied increases.","Quantity supplied decreases.","Supply shifts to the right.","Supply shifts to the left."], a:1, e:"There is a direct (positive) relationship between price and quantity supplied: lower prices reduce the incentive to produce." },
+      { id:17, cat:"MC", topic:"Supply & Definitions", q:"A supply curve typically slopes upward from left to right because:", o:["Higher prices reduce production costs.","Higher prices provide a greater incentive for firms to produce more.","Consumers prefer paying higher prices.","Technology always deteriorates over time."], a:1, e:"Higher prices help cover higher marginal costs and increase potential profit, encouraging greater quantity supplied." },
+      { id:18, cat:"MC", topic:"Quantity Supplied vs Supply", q:"A change in quantity supplied is caused by:", o:["A change in technology.","A change in the price of inputs.","A change in the price of the good itself.","A change in the number of sellers."], a:2, e:"Only a change in the good's own price moves the market along the same stationary supply curve." },
+      { id:19, cat:"MC", topic:"Quantity Supplied vs Supply", q:"Moving from one point to another along a stationary supply curve represents:", o:["A change in supply.","A change in quantity supplied.","A shift in supply.","A market surplus."], a:1, e:"A movement along a fixed supply curve is strictly a change in quantity supplied due to a price change." },
+      { id:20, cat:"MC", topic:"Quantity Supplied vs Supply", q:"An 'increase in supply' means:", o:["The supply curve shifts to the right.","The supply curve shifts to the left.","Firms move upward along the existing supply curve.","Price must have increased."], a:0, e:"An increase in supply means producers are willing and able to sell more at every given price, shifting the curve right." },
+      { id:21, cat:"MC", topic:"Non-Price Determinants of Supply", q:"If the cost of steel (an input for cars) rises sharply, what happens to the supply of cars?", o:["Supply shifts to the right.","Supply shifts to the left.","Quantity supplied increases.","Demand shifts to the right."], a:1, e:"Higher input prices raise production costs, reducing profitability at each price and shifting the supply curve left." },
+      { id:22, cat:"MC", topic:"Non-Price Determinants of Supply", q:"A breakthrough in robotics lowers the cost of assembling laptops. This causes:", o:["A leftward shift in laptop supply.","A rightward shift in laptop supply.","A movement along the laptop supply curve.","A leftward shift in laptop demand."], a:1, e:"Technological improvements lower production costs and increase supply (rightward shift)." },
+      { id:23, cat:"MC", topic:"Non-Price Determinants of Supply", q:"If the government imposes a new per-unit excise tax on sugary drinks, what happens to the supply curve for sugary drinks?", o:["Shifts to the right.","Shifts to the left.","Becomes horizontal.","Moves downward along the curve."], a:1, e:"Taxes act like an added cost of production, decreasing supply and shifting the supply curve leftward." },
+      { id:24, cat:"MC", topic:"Non-Price Determinants of Supply", q:"A government subsidy given to solar panel manufacturers will cause:", o:["A rightward shift in the supply of solar panels.","A leftward shift in the supply of solar panels.","A leftward shift in the demand for solar panels.","A movement down the supply curve."], a:0, e:"Subsidies effectively lower production costs, encouraging firms to supply more at every price (rightward shift)." },
+      { id:25, cat:"MC", topic:"Non-Price Determinants of Supply", q:"If five new bakeries open in a small town, the market supply of bread will:", o:["Shift to the left.","Shift to the right.","Remain unchanged.","Move upward along the same curve."], a:1, e:"An increase in the number of sellers adds to total market supply, shifting the curve rightward." },
+      { id:26, cat:"MC", topic:"Non-Price Determinants of Supply", q:"If corn farmers expect the price of corn to double in three months, what is likely to happen to the current supply of corn?", o:["Current supply shifts right.","Current supply shifts left.","Current demand shifts left.","Nothing changes until prices double."], a:1, e:"If producers expect higher future prices, they may withhold supply today to sell later at higher prices, shifting current supply left." },
+      { id:27, cat:"MC", topic:"Non-Price Determinants of Supply", q:"A severe hurricane destroys half of the orange crop in Florida. What happens in the orange market?", o:["Demand shifts left.","Supply shifts left.","Supply shifts right.","Quantity supplied increases."], a:1, e:"Natural disasters reduce the available quantity producers can bring to market, shifting the supply curve to the left." },
+      { id:28, cat:"MC", topic:"Market Equilibrium", q:"Market equilibrium occurs where:", o:["Quantity demanded equals quantity supplied.","Price is at its lowest possible level.","Sellers maximize revenue regardless of demand.","Demand exceeds supply."], a:0, e:"At equilibrium, there is no shortage or surplus because Qd = Qs." },
+      { id:29, cat:"MC", topic:"Market Equilibrium", q:"The equilibrium price is also known as the:", o:["Price ceiling.","Market-clearing price.","Surplus price.","Minimum price."], a:1, e:"It is called the market-clearing price because everything produced at that price is bought, clearing the market." },
+      { id:30, cat:"MC", topic:"Market Equilibrium", q:"If the current market price is ABOVE the equilibrium price, there is a:", o:["Shortage, and price tends to rise.","Surplus, and price tends to fall.","Shortage, and price tends to fall.","Surplus, and price tends to rise."], a:1, e:"When P > Pe, Qs > Qd (a surplus). Sellers lower prices to clear excess inventory, pushing P down toward equilibrium." },
+      { id:31, cat:"MC", topic:"Market Equilibrium", q:"If the current market price is BELOW the equilibrium price, there is a:", o:["Shortage (excess demand), putting upward pressure on price.","Surplus (excess supply), putting downward pressure on price.","Balanced market.","Permanent drop in supply."], a:0, e:"When P < Pe, Qd > Qs (a shortage). Buyers compete for scarce units, bidding the price upward toward equilibrium." },
+      { id:32, cat:"MC", topic:"Market Equilibrium", q:"When there is a shortage of a good in a free market, how is equilibrium re-established?", o:["Price falls, increasing Qd and decreasing Qs.","Price rises, decreasing Qd and increasing Qs.","Supply shifts left automatically.","Demand shifts right automatically."], a:1, e:"A rising price simultaneously discourages some buyers (lower Qd) and encourages more production (higher Qs) until Qd = Qs." },
+      { id:33, cat:"MC", topic:"Market Equilibrium", q:"Suppose demand increases while supply stays constant. What happens to equilibrium price and quantity?", o:["Price falls, quantity falls.","Price rises, quantity rises.","Price rises, quantity falls.","Price falls, quantity rises."], a:1, e:"A rightward shift in demand moves equilibrium upward along the supply curve, raising both P and Q." },
+      { id:34, cat:"MC", topic:"Market Equilibrium", q:"Suppose demand decreases while supply stays constant. What happens to equilibrium price and quantity?", o:["Price falls, quantity falls.","Price rises, quantity rises.","Price rises, quantity falls.","Price falls, quantity rises."], a:0, e:"A leftward shift in demand moves equilibrium downward along the supply curve, lowering both P and Q." },
+      { id:35, cat:"MC", topic:"Market Equilibrium", q:"Suppose supply increases while demand stays constant. What happens to equilibrium price and quantity?", o:["Price falls, quantity rises.","Price rises, quantity falls.","Price rises, quantity rises.","Price falls, quantity falls."], a:0, e:"A rightward shift in supply moves equilibrium down along the demand curve, lowering P and raising Q." },
+      { id:36, cat:"MC", topic:"Market Equilibrium", q:"Suppose supply decreases while demand stays constant. What happens to equilibrium price and quantity?", o:["Price falls, quantity rises.","Price rises, quantity falls.","Price rises, quantity rises.","Price falls, quantity falls."], a:1, e:"A leftward shift in supply creates a shortage at the old price, pushing P up and Q down." },
+      { id:37, cat:"MC", topic:"Demand & Definitions", q:"Market demand is found by:", o:["Multiplying one consumer's demand by price.","Horizontally summing individual quantities demanded at each price.","Vertically summing individual prices at each quantity.","Taking the average of the highest and lowest prices."], a:1, e:"You add the quantities demanded by every buyer at each specific price to get the market demand curve." },
+      { id:38, cat:"MC", topic:"Quantity Demanded vs Demand", q:"When the price of movie tickets drops from $14 to $10, ticket sales rise from 200 to 300. This illustrates:", o:["An increase in demand.","An increase in quantity demanded.","A decrease in supply.","A shift in the demand curve."], a:1, e:"Because the change was caused strictly by the ticket's own price, it is an increase in quantity demanded." },
+      { id:39, cat:"MC", topic:"Quantity Demanded vs Demand", q:"Which statement uses economic terminology correctly?", o:["'The price of gas fell, so demand for gas shifted right.'","'The price of gas fell, so quantity demanded of gas increased.'","'Consumer income rose, so quantity demanded of gas shifted right.'","'Gas taxes rose, so quantity supplied shifted left.'"], a:1, e:"Own-price changes affect 'quantity demanded,' whereas non-price factors shift 'demand.'" },
+      { id:40, cat:"MC", topic:"Non-Price Determinants of Demand", q:"Tea and coffee are substitutes. A fall in the price of tea will cause:", o:["A decrease in the demand for coffee.","An increase in the demand for coffee.","A movement up the coffee demand curve.","An increase in the supply of coffee."], a:0, e:"Cheaper tea pulls some buyers away from coffee, shifting coffee's demand curve to the left." },
+      { id:41, cat:"MC", topic:"Non-Price Determinants of Demand", q:"Peanut butter and jelly are complements. An increase in the price of peanut butter will cause:", o:["An increase in the demand for jelly.","A decrease in the demand for jelly.","An increase in the quantity demanded of jelly.","No change in the jelly market."], a:1, e:"More expensive peanut butter leads to fewer peanut butter purchases and thus less demand for jelly (shift left)." },
+      { id:42, cat:"MC", topic:"Non-Price Determinants of Demand", q:"Which of the following is NOT a non-price determinant of demand?", o:["Consumer income.","Prices of related goods.","Technology used in production.","Consumer expectations of future prices."], a:2, e:"Production technology is a determinant of supply, not demand." },
+      { id:43, cat:"MC", topic:"Non-Price Determinants of Supply", q:"Which of the following is NOT a non-price determinant of supply?", o:["Input prices.","Taxes and subsidies.","Consumer tastes and preferences.","Number of sellers."], a:2, e:"Consumer tastes and preferences affect demand, not supply." },
+      { id:44, cat:"MC", topic:"Non-Price Determinants of Supply", q:"If wages for restaurant workers rise significantly, the supply curve for restaurant meals will:", o:["Shift to the right.","Shift to the left.","Remain unchanged.","Become vertical."], a:1, e:"Labor is a major input cost. Higher wages reduce supply, shifting the supply curve leftward." },
+      { id:45, cat:"MC", topic:"Market Equilibrium", q:"At a price of $20, Qd = 50 and Qs = 90. This market has a:", o:["Shortage of 40 units.","Surplus of 40 units.","Surplus of 140 units.","Equilibrium."], a:1, e:"Qs - Qd = 90 - 50 = 40 surplus units." },
+      { id:46, cat:"MC", topic:"Market Equilibrium", q:"At a price of $8, Qd = 120 and Qs = 70. This market has a:", o:["Shortage of 50 units.","Surplus of 50 units.","Shortage of 190 units.","Equilibrium."], a:0, e:"Qd - Qs = 120 - 70 = 50 units short." },
+      { id:47, cat:"MC", topic:"Demand & Definitions", q:"If consumers both want a Lamborghini and have no money to buy one, do they represent 'demand' in the Lamborghini market?", o:["Yes, because they want it.","No, because they lack the ability to pay.","Yes, if the price is high.","Yes, it shifts supply left."], a:1, e:"Desire alone is not demand; economic demand requires both willingness AND ability to pay." },
+      { id:48, cat:"MC", topic:"Non-Price Determinants of Demand", q:"An aging population in a country is most likely to shift the demand curve for healthcare services:", o:["To the left.","To the right.","Along the same curve downward.","Not at all."], a:1, e:"A larger demographic group needing healthcare increases the number of buyers, shifting demand right." },
+      { id:49, cat:"MC", topic:"Quantity Supplied vs Supply", q:"When crude oil prices increase from $60 to $90 per barrel, oil drillers open more wells. This represents:", o:["An increase in supply.","An increase in quantity supplied.","A decrease in demand.","A shift of the supply curve left."], a:1, e:"Responding to a higher market price for the good itself is a movement up the supply curve (increase in quantity supplied)." },
+      { id:50, cat:"MC", topic:"Non-Price Determinants of Supply", q:"A reduction in business property taxes for local manufacturers would likely cause:", o:["Supply to shift right.","Supply to shift left.","Demand to shift left.","Quantity supplied to fall."], a:0, e:"Lower taxes reduce production costs, shifting the supply curve to the right." },
+      { id:51, cat:"MC", topic:"Market Equilibrium", q:"How is a surplus eliminated in an unregulated competitive market?", o:["Buyers bid the price up.","Sellers lower the price to attract buyers.","The government buys the surplus.","Supply shifts right."], a:1, e:"Competition among sellers with unsold inventory drives the price downward toward equilibrium." },
+      { id:52, cat:"MC", topic:"Demand & Definitions", q:"Which factor explains why a demand curve is drawn assuming income is constant?", o:["The law of supply.","The ceteris paribus assumption.","Market equilibrium.","Price elasticity."], a:1, e:"Ceteris paribus holds income and all other non-price determinants fixed while graphing price vs. quantity." },
+      { id:53, cat:"MC", topic:"Non-Price Determinants of Demand", q:"If smartphones become more popular due to a viral marketing campaign, the equilibrium price of smartphones will:", o:["Fall, and quantity will fall.","Rise, and quantity will rise.","Rise, and quantity will fall.","Fall, and quantity will rise."], a:1, e:"Stronger preferences shift demand right, raising both equilibrium price and quantity." },
+      { id:54, cat:"MC", topic:"Non-Price Determinants of Supply", q:"If a major frost wipes out half of Brazil's coffee bean harvest, the equilibrium price of coffee will:", o:["Fall, and quantity will rise.","Rise, and quantity will fall.","Rise, and quantity will rise.","Fall, and quantity will fall."], a:1, e:"Reduced coffee supply shifts the supply curve left, raising equilibrium price and lowering quantity." },
+      { id:55, cat:"MC", topic:"Demand & Definitions", q:"The substitution effect suggests that when the price of a good rises:", o:["Consumers buy more of it.","Consumers buy relatively less expensive alternatives instead.","Producers supply less of it.","Consumer income increases."], a:1, e:"A higher relative price causes buyers to substitute away toward cheaper alternatives." },
+      { id:56, cat:"MC", topic:"Demand & Definitions", q:"The income effect of a price decrease states that:", o:["Consumers feel richer in real terms and can buy more.","Consumers earn a higher nominal wage.","Sellers lose income.","Demand shifts left."], a:0, e:"A lower price increases the purchasing power of a consumer's existing income." },
+      { id:57, cat:"MC", topic:"Market Equilibrium", q:"If Qd = 100 - 2P and Qs = 20 + 2P, what is the equilibrium price?", o:["$15","$20","$25","$40"], a:1, e:"Set 100 - 2P = 20 + 2P -> 80 = 4P -> P = $20." },
+      { id:58, cat:"MC", topic:"Market Equilibrium", q:"Using Qd = 100 - 2P and Qs = 20 + 2P, what is the equilibrium quantity?", o:["40","60","80","100"], a:1, e:"Plug P = 20 into either equation: Qd = 100 - 2(20) = 60." },
+      { id:59, cat:"MC", topic:"Quantity Demanded vs Demand", q:"A leftward shift of the demand curve means:", o:["At every price, consumers want to buy more.","At every price, consumers want to buy less.","Price has increased.","Quantity demanded moved down the curve."], a:1, e:"A leftward shift indicates a decrease in demand at all price levels." },
+      { id:60, cat:"MC", topic:"Quantity Supplied vs Supply", q:"A leftward shift of the supply curve means:", o:["At every price, firms are willing to sell more.","At every price, firms are willing to sell less.","Price has fallen.","Technology improved."], a:1, e:"A leftward shift indicates a decrease in supply at all price levels." },
+      { id:61, cat:"MC", topic:"Non-Price Determinants of Supply", q:"When two goods are substitutes in production (e.g., corn and soybeans on the same farmland), a sharp rise in the price of corn will cause the supply of soybeans to:", o:["Shift right.","Shift left.","Stay unchanged.","Become flat."], a:1, e:"Farmers reallocate land toward more profitable corn, decreasing the supply of soybeans (shift left)." },
+      { id:62, cat:"MC", topic:"Market Equilibrium", q:"Which of the following statements about equilibrium is true?", o:["At equilibrium, all wants are satisfied.","At equilibrium, the plans of buyers and sellers are completely coordinated.","Equilibrium prices never change.","Equilibrium always maximizes fairness."], a:1, e:"Equilibrium simply means Qd = Qs, so buyers and sellers have no incentive to change their behavior at that price." },
+      { id:63, cat:"MC", topic:"Non-Price Determinants of Demand", q:"A consumer's expectation of higher future income will typically cause their current demand for normal goods to:", o:["Shift right.","Shift left.","Not change.","Move down the curve."], a:0, e:"Feeling more financially secure about the future encourages spending now, shifting demand right." },
+      { id:64, cat:"MC", topic:"Non-Price Determinants of Supply", q:"Improved logistics software that reduces shipping waste for groceries will:", o:["Shift grocery supply right.","Shift grocery supply left.","Shift grocery demand right.","Lower quantity supplied."], a:0, e:"Lower shipping and waste costs increase supply (rightward shift)." },
+      { id:65, cat:"MC", topic:"Market Equilibrium", q:"When both demand and supply shift to the right, equilibrium quantity will definitely:", o:["Decrease.","Increase.","Stay the same.","Be indeterminate."], a:1, e:"Both rightward shifts push quantity upward, so equilibrium quantity definitely increases (price is indeterminate)." },
+      { id:66, cat:"MC", topic:"Market Equilibrium", q:"When both demand and supply shift to the left, equilibrium quantity will definitely:", o:["Decrease.","Increase.","Stay the same.","Be indeterminate."], a:0, e:"Both leftward shifts push quantity downward, so equilibrium quantity definitely decreases (price is indeterminate)." },
+      { id:67, cat:"MC", topic:"Market Equilibrium", q:"When demand shifts right and supply shifts left, equilibrium price will definitely:", o:["Fall.","Rise.","Stay the same.","Be indeterminate."], a:1, e:"Both shifts exert upward pressure on price, so equilibrium price definitely rises (quantity is indeterminate)." },
+      { id:68, cat:"MC", topic:"Market Equilibrium", q:"When demand shifts left and supply shifts right, equilibrium price will definitely:", o:["Fall.","Rise.","Stay the same.","Be indeterminate."], a:0, e:"Both shifts push price downward, so equilibrium price definitely falls (quantity is indeterminate)." },
+      { id:69, cat:"MC", topic:"Demand & Definitions", q:"A downward movement along a stationary demand curve is caused by:", o:["A fall in the good's own price.","A rise in the good's own price.","A rise in income.","A fall in the price of a substitute."], a:0, e:"A lower own price moves you downward and to the right along the same demand curve (higher quantity demanded)." },
+      { id:70, cat:"MC", topic:"Supply & Definitions", q:"Market supply is constructed by:", o:["Vertically summing individual firms' supply curves.","Horizontally summing individual firms' quantities supplied at each price.","Averaging firms' profits.","Subtracting demand from supply."], a:1, e:"Market supply adds the quantities supplied by all individual sellers at each price." },
+
+      // === TRUE / FALSE (71-80) ===
+      { id:71, cat:"TF", topic:"Quantity Demanded vs Demand", q:"True or False: A change in the price of a product shifts its entire demand curve.", o:["True","False"], a:1, e:"False. A change in the good's own price causes a movement ALONG the demand curve (a change in quantity demanded), not a shift." },
+      { id:72, cat:"TF", topic:"Non-Price Determinants of Demand", q:"True or False: If a good is an inferior good, an increase in consumer income will shift its demand curve to the left.", o:["True","False"], a:0, e:"True. Consumers buy less of an inferior good when their incomes rise." },
+      { id:73, cat:"TF", topic:"Supply & Definitions", q:"True or False: The law of supply states that price and quantity supplied are inversely related.", o:["True","False"], a:1, e:"False. Price and quantity supplied are DIRECTLY (positively) related, ceteris paribus." },
+      { id:74, cat:"TF", topic:"Non-Price Determinants of Supply", q:"True or False: An improvement in production technology shifts the supply curve to the right.", o:["True","False"], a:0, e:"True. Better technology reduces unit costs, allowing firms to supply more at every price." },
+      { id:75, cat:"TF", topic:"Market Equilibrium", q:"True or False: When the market price is below equilibrium, a surplus occurs.", o:["True","False"], a:1, e:"False. When price is below equilibrium, Qd > Qs, creating a SHORTAGE." },
+      { id:76, cat:"TF", topic:"Market Equilibrium", q:"True or False: At market equilibrium, there is neither a shortage nor a surplus.", o:["True","False"], a:0, e:"True. Equilibrium occurs where quantity demanded equals quantity supplied (Qd = Qs)." },
+      { id:77, cat:"TF", topic:"Non-Price Determinants of Demand", q:"True or False: Hot dogs and hot dog buns are substitutes.", o:["True","False"], a:1, e:"False. They are consumed together, making them complements." },
+      { id:78, cat:"TF", topic:"Non-Price Determinants of Supply", q:"True or False: An increase in the number of sellers in a market shifts the supply curve to the right.", o:["True","False"], a:0, e:"True. More sellers add more quantity at every price level." },
+      { id:79, cat:"TF", topic:"Quantity Supplied vs Supply", q:"True or False: 'Supply' refers to a single point on the supply curve, while 'quantity supplied' refers to the entire schedule.", o:["True","False"], a:1, e:"False. That is reversed: 'supply' is the entire curve/schedule, and 'quantity supplied' is a single point at a specific price." },
+      { id:80, cat:"TF", topic:"Market Equilibrium", q:"True or False: If supply increases while demand stays constant, the equilibrium price falls and equilibrium quantity rises.", o:["True","False"], a:0, e:"True. Shifting supply right moves equilibrium down along the demand curve (lower P, higher Q)." },
+
+      // === FILL-IN-THE-BLANK (81-90) ===
+      { id:81, cat:"FIB", topic:"Demand & Definitions", q:"The Latin phrase meaning 'all other things held constant' is _______.", ans:"ceteris paribus", e:"'Ceteris paribus' allows economists to isolate the effect of one variable at a time." },
+      { id:82, cat:"FIB", topic:"Demand & Definitions", q:"The _______ of demand states that price and quantity demanded are inversely related.", ans:"law", e:"The Law of Demand describes the negative relationship between P and Qd." },
+      { id:83, cat:"FIB", topic:"Non-Price Determinants of Demand", q:"A good for which demand increases when consumer income rises is called a _______ good.", ans:"normal", e:"Normal goods have a positive relationship with income." },
+      { id:84, cat:"FIB", topic:"Non-Price Determinants of Demand", q:"Two goods that are used together, such as cars and gasoline, are called _______.", ans:"complements", e:"Complements are consumed jointly; a price rise in one decreases demand for the other." },
+      { id:85, cat:"FIB", topic:"Non-Price Determinants of Demand", q:"Two goods that can replace each other in consumption, such as Pepsi and Coke, are called _______.", ans:"substitutes", e:"Substitutes satisfy similar wants; a price rise in one increases demand for the other." },
+      { id:86, cat:"FIB", topic:"Market Equilibrium", q:"When quantity supplied exceeds quantity demanded at a given price, the market experiences a _______.", ans:"surplus", e:"A surplus (excess supply) occurs when the price is above equilibrium." },
+      { id:87, cat:"FIB", topic:"Market Equilibrium", q:"When quantity demanded exceeds quantity supplied at a given price, the market experiences a _______.", ans:"shortage", e:"A shortage (excess demand) occurs when the price is below equilibrium." },
+      { id:88, cat:"FIB", topic:"Market Equilibrium", q:"The price at which quantity demanded equals quantity supplied is called the _______ price.", ans:"equilibrium", e:"The equilibrium (or market-clearing) price balances buyers and sellers." },
+      { id:89, cat:"FIB", topic:"Non-Price Determinants of Supply", q:"A government cash payment to producers that lowers production costs and shifts supply right is a _______.", ans:"subsidy", e:"Subsidies encourage higher production at every price." },
+      { id:90, cat:"FIB", topic:"Quantity Demanded vs Demand", q:"A change in a good's own price causes a _______ along the demand curve.", ans:"movement", e:"Only non-price determinants shift the curve; own price causes a movement along it." },
+
+      // === ADVANCED PROBLEMS (91-100) ===
+      { id:91, cat:"ADV", topic:"Market Equilibrium Math", q:"Given Qd = 200 - 4P and Qs = 40 + 4P, find the equilibrium price (P*) and equilibrium quantity (Q*).", o:["P* = $15, Q* = 140","P* = $20, Q* = 120","P* = $25, Q* = 100","P* = $10, Q* = 160"], a:1, e:"Set 200 - 4P = 40 + 4P -> 160 = 8P -> P* = $20. Then Q* = 200 - 4(20) = 120." },
+      { id:92, cat:"ADV", topic:"Market Equilibrium Math", q:"Using Qd = 200 - 4P and Qs = 40 + 4P, what occurs if the price is $15?", o:["A surplus of 40 units.","A shortage of 40 units.","A shortage of 80 units.","Equilibrium."], a:1, e:"At P=15: Qd = 200 - 60 = 140; Qs = 40 + 60 = 100. Shortage = 140 - 100 = 40 units." },
+      { id:93, cat:"ADV", topic:"Market Equilibrium Math", q:"Using Qd = 200 - 4P and Qs = 40 + 4P, what occurs if the price is $30?", o:["A surplus of 80 units.","A shortage of 80 units.","A surplus of 40 units.","Equilibrium."], a:0, e:"At P=30: Qd = 200 - 120 = 80; Qs = 40 + 120 = 160. Surplus = 160 - 80 = 80 units." },
+      { id:94, cat:"ADV", topic:"Simultaneous Shifts", q:"In the electric vehicle market, battery technology improves drastically while gasoline prices double. What happens to equilibrium price and quantity of EVs?", o:["P rises, Q rises.","P falls, Q is indeterminate.","P is indeterminate, Q definitely rises.","P definitely rises, Q is indeterminate."], a:2, e:"Both better battery tech (S right) and higher gas prices (D right) push quantity UP. Because D pushes P up and S pushes P down, price is indeterminate." },
+      { id:95, cat:"ADV", topic:"Simultaneous Shifts", q:"Suppose a new study shows avocados reduce heart disease, AND a drought destroys 30% of avocado orchards. What happens to equilibrium price and quantity of avocados?", o:["P definitely rises, Q is indeterminate.","P definitely falls, Q is indeterminate.","P is indeterminate, Q definitely rises.","P rises, Q definitely falls."], a:0, e:"Demand shifts right (P up, Q up) and Supply shifts left (P up, Q down). Price definitely rises; quantity is indeterminate without knowing shift sizes." },
+      { id:96, cat:"ADV", topic:"Simultaneous Shifts", q:"Suppose a major recession lowers consumer incomes (normal good) AND a new robot halves production costs. What happens to equilibrium price and quantity?", o:["P definitely falls, Q is indeterminate.","P definitely rises, Q is indeterminate.","Q definitely rises, P is indeterminate.","Q definitely falls, P is indeterminate."], a:0, e:"Demand shifts left (P down, Q down) and Supply shifts right (P down, Q up). Equilibrium price definitely falls; quantity is indeterminate." },
+      { id:97, cat:"ADV", topic:"Simultaneous Shifts", q:"Suppose a new tax is placed on soda producers AND consumers switch away from sugary drinks due to health trends. What happens to equilibrium price and quantity of soda?", o:["Q definitely falls, P is indeterminate.","P definitely rises, Q is indeterminate.","Q definitely rises, P falls.","P definitely falls, Q rises."], a:0, e:"Both shifts reduce quantity (D left, S left), so Q definitely falls. Because D lowers P while S raises P, price is indeterminate." },
+      { id:98, cat:"ADV", topic:"Market Equilibrium Math", q:"If demand is Qd = 150 - 3P and supply is Qs = 30 + 2P, what is the equilibrium price and quantity?", o:["P* = $24, Q* = 78","P* = $20, Q* = 90","P* = $30, Q* = 60","P* = $18, Q* = 96"], a:0, e:"Set 150 - 3P = 30 + 2P -> 120 = 5P -> P* = $24. Plugging in: Q* = 30 + 2(24) = 78." },
+      { id:99, cat:"ADV", topic:"Advanced Supply & Demand", q:"When analyzing a rightward shift in demand, why doesn't the equilibrium price stay the same?", o:["Because at the original price, a surplus appears.","Because at the original price, a shortage appears, causing buyers to bid the price up.","Because supply shifts left in response.","Because sellers refuse to raise prices."], a:1, e:"At the old price, the new higher demand creates a shortage (Qd > Qs), driving price upward until Qs expands to meet Qd." },
+      { id:100, cat:"ADV", topic:"Advanced Supply & Demand", q:"If a firm discovers a cheaper input while the price of a substitute good falls sharply, the equilibrium price of the firm's product will:", o:["Definitely increase.","Definitely decrease.","Stay unchanged.","Be completely indeterminate."], a:1, e:"Cheaper input shifts S right (P down), and a cheaper substitute shifts D left (P down). Both forces push equilibrium price downward." }
+    ];
+
+    let filtered = [...questions];
+    let currentIndex = 0;
+    let revealed = false;
+    let attempts = 0;
+    let solvedSet = new Set();
+    let correctCount = 0;
+    let answeredCount = 0;
+
+    const audioToggle = document.getElementById("audioToggle");
+    const questionBox = document.getElementById("questionBox");
+    const questionText = document.getElementById("questionText");
+    const hoverHint = document.getElementById("hoverHint");
+    const optionsContainer = document.getElementById("optionsContainer");
+    const feedbackBox = document.getElementById("feedbackBox");
+    const counterText = document.getElementById("counterText");
+    const scoreText = document.getElementById("scoreText");
+    const progressFill = document.getElementById("progressFill");
+    const qTypeBadge = document.getElementById("qTypeBadge");
+    const qTopic = document.getElementById("qTopic");
+    const submitFibBtn = document.getElementById("submitFibBtn");
+    const jumpSelect = document.getElementById("jumpSelect");
+
+    function stopSpeech() {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+
+    function speakText(text) {
+      if (!audioToggle.checked || !("speechSynthesis" in window)) return;
+      stopSpeech();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.rate = 0.98;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function formatType(cat) {
+      if (cat === "MC") return "Multiple Choice";
+      if (cat === "TF") return "True / False";
+      if (cat === "FIB") return "Fill in the Blank";
+      return "Advanced Problem";
+    }
+
+    function populateJumpSelect() {
+      jumpSelect.innerHTML = "";
+      filtered.forEach((q, idx) => {
+        const opt = document.createElement("option");
+        opt.value = idx;
+        opt.textContent = `Q#${q.id} (${q.cat})`;
+        jumpSelect.appendChild(opt);
+      });
+      jumpSelect.value = currentIndex;
+    }
+
+    function renderQuestion() {
+      stopSpeech();
+      revealed = false;
+      attempts = 0;
+      const q = filtered[currentIndex];
+      qTypeBadge.textContent = formatType(q.cat);
+      qTopic.textContent = q.topic;
+      questionText.textContent = `Q${q.id}. ${q.q}`;
+      hoverHint.textContent = "Hover your cursor here (or click) to read aloud & show choices";
+      counterText.textContent = `Question ${currentIndex + 1} of ${filtered.length} (Bank #${q.id})`;
+      scoreText.textContent = `Score: ${correctCount} / ${answeredCount} answered`;
+      progressFill.style.width = `${((currentIndex + 1) / filtered.length) * 100}%`;
+      jumpSelect.value = currentIndex;
+
+      feedbackBox.className = "feedback";
+      feedbackBox.textContent = "";
+      optionsContainer.className = "options-container";
+      optionsContainer.innerHTML = "";
+      submitFibBtn.style.display = "none";
+
+      if (q.cat === "FIB") {
+        const input = document.createElement("input");
+        input.type = "text";
+        input.className = "fib-input";
+        input.id = "fibInput";
+        input.placeholder = "Type your answer here...";
+        input.addEventListener("keydown", (e) => { if (e.key === "Enter") checkFib(); });
+        optionsContainer.appendChild(input);
+      } else {
+        const letters = ["A", "B", "C", "D"];
+        q.o.forEach((choice, idx) => {
+          const btn = document.createElement("button");
+          btn.className = "option-btn";
+          btn.textContent = q.cat === "TF" ? choice : `${letters[idx]}. ${choice}`;
+          btn.onclick = () => checkChoice(idx, btn);
+          optionsContainer.appendChild(btn);
+        });
+      }
+      document.getElementById("prevBtn").disabled = currentIndex === 0;
+      document.getElementById("nextBtn").disabled = currentIndex === filtered.length - 1;
+    }
+
+    function revealAndRead() {
+      const q = filtered[currentIndex];
+      if (!revealed) {
+        revealed = true;
+        optionsContainer.classList.add("visible");
+        hoverHint.textContent = "Choices revealed — click to answer or use Read Again below.";
+        if (q.cat === "FIB") submitFibBtn.style.display = "inline-block";
+      }
+      let speech = `Question ${q.id}. ${q.q}. `;
+      if (q.cat !== "FIB") {
+        const letters = ["A", "B", "C", "D"];
+        q.o.forEach((choice, idx) => {
+          speech += q.cat === "TF" ? `${choice}. ` : `Option ${letters[idx]}: ${choice}. `;
+        });
+      }
+      speakText(speech);
+    }
+
+    function finishQuestion(isCorrect, q) {
+      if (!solvedSet.has(q.id)) {
+        solvedSet.add(q.id);
+        answeredCount++;
+        if (isCorrect) correctCount++;
+        scoreText.textContent = `Score: ${correctCount} / ${answeredCount} answered`;
+      }
+    }
+
+    function checkChoice(idx, btn) {
+      const q = filtered[currentIndex];
+      const buttons = optionsContainer.querySelectorAll(".option-btn");
+      attempts++;
+
+      if (idx === q.a) {
+        btn.classList.add("correct");
+        buttons.forEach(b => b.disabled = true);
+        const msg = `Correct! ${q.e}`;
+        feedbackBox.className = "feedback visible success";
+        feedbackBox.textContent = msg;
+        finishQuestion(attempts === 1, q);
+        speakText(msg);
+      } else if (attempts === 1) {
+        btn.classList.add("wrong");
+        btn.disabled = true;
+        const msg = "Not quite! Try again — you have one more attempt.";
+        feedbackBox.className = "feedback visible retry";
+        feedbackBox.textContent = msg;
+        speakText(msg);
+      } else {
+        btn.classList.add("wrong");
+        buttons[q.a].classList.add("correct");
+        buttons.forEach(b => b.disabled = true);
+        const msg = `Incorrect. The correct answer is highlighted in green. Explanation: ${q.e}`;
+        feedbackBox.className = "feedback visible error";
+        feedbackBox.textContent = msg;
+        finishQuestion(false, q);
+        speakText(msg);
+      }
+    }
+
+    function checkFib() {
+      const q = filtered[currentIndex];
+      const input = document.getElementById("fibInput");
+      if (!input) return;
+      const val = input.value.trim().toLowerCase();
+      attempts++;
+
+      if (val === q.ans.toLowerCase()) {
+        input.disabled = true;
+        submitFibBtn.disabled = true;
+        const msg = `Correct! Answer: ${q.ans}. ${q.e}`;
+        feedbackBox.className = "feedback visible success";
+        feedbackBox.textContent = msg;
+        finishQuestion(attempts === 1, q);
+        speakText(msg);
+      } else if (attempts === 1) {
+        const msg = "Not quite! Check your spelling or try one more time.";
+        feedbackBox.className = "feedback visible retry";
+        feedbackBox.textContent = msg;
+        speakText(msg);
+      } else {
+        input.disabled = true;
+        submitFibBtn.disabled = true;
+        const msg = `Incorrect. The correct answer is "${q.ans}". ${q.e}`;
+        feedbackBox.className = "feedback visible error";
+        feedbackBox.textContent = msg;
+        finishQuestion(false, q);
+        speakText(msg);
+      }
+    }
+
+    questionBox.addEventListener("mouseenter", () => { if (!revealed) revealAndRead(); });
+    questionBox.addEventListener("click", revealAndRead);
+    document.getElementById("readAgainBtn").addEventListener("click", revealAndRead);
+    document.getElementById("stopAudioBtn").addEventListener("click", stopSpeech);
+    submitFibBtn.addEventListener("click", checkFib);
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      if (currentIndex > 0) { currentIndex--; submitFibBtn.disabled = false; renderQuestion(); }
+    });
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      if (currentIndex < filtered.length - 1) { currentIndex++; submitFibBtn.disabled = false; renderQuestion(); }
+    });
+    jumpSelect.addEventListener("change", (e) => {
+      currentIndex = Number(e.target.value);
+      submitFibBtn.disabled = false;
+      renderQuestion();
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const cat = btn.dataset.cat;
+        filtered = cat === "All" ? [...questions] : questions.filter(q => q.cat === cat);
+        currentIndex = 0;
+        submitFibBtn.disabled = false;
+        populateJumpSelect();
+        renderQuestion();
+      });
+    });
+
+    populateJumpSelect();
+    renderQuestion();
+  </script>
+</body>
+</html>
